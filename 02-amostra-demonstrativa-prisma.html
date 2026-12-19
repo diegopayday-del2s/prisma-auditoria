@@ -1,0 +1,1032 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amostra Demonstrativa | Relatório Executivo Prisma (Shopee)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --surface: #f1f5f9;
+      --border: #cbd5e1;
+      --border-subtle: #e2e8f0;
+      --text: #0f172a;
+      --muted: #334155;
+      --subtle: #475569;
+      --primary: #0f5e59;
+      --primary-hover: #0b4642;
+      --primary-soft: #e6f4f3;
+      --primary-border: #7cc4be;
+      --accent-2: #2b7a74;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --radius: 12px;
+      --font: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    .num { font-variant-numeric: tabular-nums; }
+
+    .demo-banner {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 18px;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .demo-banner strong { color: #7cc4be; }
+    .demo-banner a {
+      color: #fff;
+      background: var(--primary);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 264px minmax(0, 1fr);
+      min-height: calc(100vh - 44px);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: #fff;
+      border-right: 1px solid var(--border);
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-x: hidden;
+    }
+    .sb-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px;
+    }
+    .sb-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .sb-title { font-weight: 800; font-size: 15px; line-height: 1.1; }
+    .sb-sub { font-size: 11.5px; color: var(--subtle); font-weight: 600; }
+
+    .sb-nav {
+      flex: 1 1 auto;
+      min-height: 120px;
+      overflow-y: auto;
+      display: grid;
+      gap: 4px;
+      align-content: start;
+    }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      border: 1px solid transparent;
+      border-left: 4px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 9px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+    }
+    .nav-btn:hover { background: var(--surface); color: var(--text); }
+    .nav-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      border-left-color: var(--primary);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .nav-num {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--subtle);
+      flex-shrink: 0;
+    }
+    .nav-btn.active .nav-num {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .batch-summary {
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 12px;
+    }
+    .batch-summary h4 {
+      margin: 0 0 8px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+    }
+    .batch-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 3px 0;
+      color: var(--muted);
+    }
+    .batch-row strong { color: var(--text); }
+
+    /* Main */
+    .main {
+      padding: 24px 28px 48px;
+      min-width: 0;
+    }
+    .page-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .page-head h1 {
+      margin: 0 0 4px;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+    }
+    .page-head p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .pill-teal {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .kpi-val {
+      margin-top: 4px;
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .kpi-val.teal { color: var(--primary); }
+    .kpi-foot {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--subtle);
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .panel h2 {
+      margin: 0 0 4px;
+      font-size: 17px;
+      letter-spacing: -0.01em;
+    }
+    .panel-sub {
+      margin: 0 0 16px;
+      font-size: 13px;
+      color: var(--subtle);
+    }
+
+    /* Hide inactive sections */
+    .sec { display: none; }
+    .sec.active { display: block; }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: middle;
+    }
+    th {
+      background: var(--surface);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      user-select: none;
+    }
+    th.sortable { cursor: pointer; }
+    th.sortable:hover { background: #e2e8f0; color: var(--primary); }
+    th.is-sorted { color: var(--primary); background: var(--primary-soft); }
+    tbody tr:nth-child(even) { background: #f8fafc; }
+    tbody tr:last-child td { border-bottom: 0; }
+    td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .b-ok { background: var(--ok-soft); color: var(--ok); }
+    .b-warn { background: var(--warn-soft); color: var(--warn); }
+    .b-risk { background: var(--danger-soft); color: var(--danger); }
+    .b-teal { background: var(--primary-soft); color: var(--primary); }
+
+    /* Bars */
+    .bar-list { display: grid; gap: 11px; }
+    .bar-item { display: grid; gap: 4px; }
+    .bar-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      gap: 12px;
+    }
+    .bar-track {
+      height: 10px;
+      background: var(--surface);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+    }
+    .bar-fill.warn { background: #d97706; }
+    .bar-fill.risk { background: #dc2626; }
+
+    /* Keywords */
+    .kw-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .kw-chip {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .kw-chip span { color: var(--subtle); font-weight: 600; margin-left: 4px; font-size: 11.5px; }
+
+    /* Simulator */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .field input {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .field input:focus {
+      outline: 2px solid var(--primary-border);
+      border-color: var(--primary);
+    }
+    .sim-out {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .sim-box .lbl { font-size: 11px; font-weight: 700; color: var(--subtle); text-transform: uppercase; }
+    .sim-box .val { font-size: 20px; font-weight: 900; margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+    .actions-box {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .actions-box h3 { margin: 0 0 8px; color: var(--primary); font-size: 15px; }
+    .actions-box ol { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 13.5px; color: var(--text); }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar {
+        position: static;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .sb-nav {
+        grid-auto-flow: column;
+        grid-auto-columns: max-content;
+        overflow-x: auto;
+        min-height: 0;
+      }
+      .kpi-grid, .sim-out { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sim-grid { grid-template-columns: 1fr 1fr; }
+      .main { padding: 18px 16px 40px; }
+    }
+    @media (max-width: 520px) {
+      .sim-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <span><strong>AMOSTRA DEMONSTRATIVA (PRISMA)</strong> · Dados ilustrativos do preview de layout (zero dados privados de clientes).</span>
+    <a href="01-pagina-de-venda-auditoria-express.html">Voltar para a oferta</a>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sb-brand">
+        <div class="sb-mark">P</div>
+        <div>
+          <div class="sb-title">Prisma Report</div>
+          <div class="sb-sub">Shopee Brasil · Offline</div>
+        </div>
+      </div>
+
+      <nav class="sb-nav" id="sbNav" aria-label="Módulos do relatório"></nav>
+
+      <div class="batch-summary">
+        <h4>Resumo do Lote</h4>
+        <div class="batch-row"><span>Termo analisado</span><strong>painel ripado tv</strong></div>
+        <div class="batch-row"><span>Anúncios na amostra</span><strong class="num" id="bsCount">5</strong></div>
+        <div class="batch-row"><span>Receita bruta est.</span><strong class="num" id="bsGross">-</strong></div>
+        <div class="batch-row"><span>Unidades/mês est.</span><strong class="num" id="bsUnits">-</strong></div>
+        <div class="batch-row"><span>Preço mediano</span><strong class="num" id="bsMedian">-</strong></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <h1>painel ripado para tv (amostra)</h1>
+          <p>Relatório executivo gerado para demonstrar os 9 módulos e a calculadora de margem da Auditoria Express Shopee.</p>
+        </div>
+        <span class="pill-teal">Base pública · sem acesso à conta</span>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Faturamento Bruto/mês</div>
+          <div class="kpi-val teal" id="kpiGross">-</div>
+          <div class="kpi-foot">Soma estimada da amostra</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Líquido Pós-Shopee/mês</div>
+          <div class="kpi-val" id="kpiNet">-</div>
+          <div class="kpi-foot">Antes de CMV, imposto e Ads</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Unidades/mês</div>
+          <div class="kpi-val" id="kpiUnits">-</div>
+          <div class="kpi-foot">Média de <span id="kpiAvgPrice">-</span>/un.</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Insatisfação Média</div>
+          <div class="kpi-val" id="kpiDissat">-</div>
+          <div class="kpi-foot">Avaliações 1★ + 2★ / total</div>
+        </div>
+      </div>
+
+      <!-- 01 -->
+      <section class="sec active" id="sec-resumo">
+        <div class="panel">
+          <h2>01 · Resumo &amp; Demanda</h2>
+          <p class="panel-sub">Visão rápida da oportunidade e o que um diagnóstico real entrega em texto/áudio junto deste arquivo.</p>
+          <div class="actions-box">
+            <h3>Exemplo das 5 ações entregues ao vendedor (baseado nesta amostra)</h3>
+            <ol>
+              <li><strong>Atacar a faixa de R$ 149 a R$ 168:</strong> concentra 756 das 1.087 unidades/mês da amostra (69,5% do volume).</li>
+              <li><strong>Blindar contra reclamações do líder de R$ 69,90:</strong> o item de EVA tem 6,12% de notas 1★+2★ (quase o dobro da média de 3,1%) — usar embalagem/aviso de medida no anúncio evita devolução.</li>
+              <li><strong>Subir o número de imagens para 6 a 8 fotos:</strong> os dois maiores vendedores da amostra têm 6 e 8 mídias; os menores ficam entre 3 e 5.</li>
+              <li><strong>Testar termo de aplicação no título:</strong> incluir medidas e polegadas ("50 Polegadas", "Autocolante", "MDF", "Suspenso") alinhado às palavras mais recorrentes do topo.</li>
+              <li><strong>Conferir margem no simulador (aba 09):</strong> acima de R$ 200 a tarifa fixa sobe para R$ 26 — um ajuste de preço pode aumentar o lucro líquido unitário mesmo vendendo mais barato em certas faixas.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 -->
+      <section class="sec" id="sec-mercado">
+        <div class="panel">
+          <h2>02 · Leitura de Mercado (Faixas de Preço)</h2>
+          <p class="panel-sub">Concentração de faturamento estimado por faixa de preço e tarifa Shopee correspondente.</p>
+          <div class="bar-list" id="priceBandsBars"></div>
+        </div>
+      </section>
+
+      <!-- 03 -->
+      <section class="sec" id="sec-insatisfacao">
+        <div class="panel">
+          <h2>03 · Termômetro de Insatisfação (1★ e 2★)</h2>
+          <p class="panel-sub">Clique nos cabeçalhos para ordenar. Valores acima de 4% acendem alerta crítico.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Anúncio</th>
+                  <th class="r sortable" data-dis="pct">% Ruins</th>
+                  <th class="r sortable" data-dis="bad">Ruins (1★+2★)</th>
+                  <th class="r">1★</th>
+                  <th class="r">2★</th>
+                  <th class="r sortable" data-dis="total">Avaliações</th>
+                  <th class="r">Nota</th>
+                  <th>Nível</th>
+                </tr>
+              </thead>
+              <tbody id="disBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 -->
+      <section class="sec" id="sec-anuncios">
+        <div class="panel">
+          <h2>04 · Anúncios &amp; Mais Desejados</h2>
+          <p class="panel-sub">Tabela completa da amostra. Clique no cabeçalho para ordenar por preço, vendas/mês, faturamento ou favoritos.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Anúncio / Loja</th>
+                  <th class="r sortable" data-ad="price">Preço</th>
+                  <th class="r sortable" data-ad="soldMonthly">Vendas/mês</th>
+                  <th class="r sortable" data-ad="gross">Bruto/mês</th>
+                  <th class="r sortable" data-ad="net">Líquido/mês</th>
+                  <th class="r sortable" data-ad="favoritesCount">Favoritos</th>
+                  <th class="r">Fotos</th>
+                </tr>
+              </thead>
+              <tbody id="adsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 -->
+      <section class="sec" id="sec-abc">
+        <div class="panel">
+          <h2>05 · Concentração (Curva ABC)</h2>
+          <p class="panel-sub">Participação de cada anúncio no faturamento bruto estimado da amostra (A = até 80%, B = 80%–95%, C = restante).</p>
+          <div class="bar-list" id="abcBars"></div>
+        </div>
+      </section>
+
+      <!-- 06 -->
+      <section class="sec" id="sec-criativos">
+        <div class="panel">
+          <h2>06 · Qualidade dos Criativos</h2>
+          <p class="panel-sub">Comparativo de quantidade de mídias/fotos entre os anúncios da amostra (referência prática: 6+ imagens).</p>
+          <div class="bar-list" id="mediaBars"></div>
+        </div>
+      </section>
+
+      <!-- 07 -->
+      <section class="sec" id="sec-palavras">
+        <div class="panel">
+          <h2>07 · Palavras-Chave Recorrentes nos Títulos</h2>
+          <p class="panel-sub">Termos mais usados nos títulos que aparecem nesta amostra (úteis para reestruturar SEO interno da Shopee).</p>
+          <div class="kw-wrap" id="kwWrap"></div>
+        </div>
+      </section>
+
+      <!-- 08 -->
+      <section class="sec" id="sec-lojas">
+        <div class="panel">
+          <h2>08 · Lojas Líderes &amp; Praças (UF)</h2>
+          <p class="panel-sub">Receita bruta estimada por estado de origem da loja (no relatório completo acompanha mapa SVG do Brasil).</p>
+          <div class="bar-list" id="ufBars"></div>
+        </div>
+      </section>
+
+      <!-- 09 -->
+      <section class="sec" id="sec-simulador">
+        <div class="panel">
+          <h2>09 · Idade, Preço &amp; Simulador de Margem Shopee</h2>
+          <p class="panel-sub">Teste em tempo real o impacto das faixas de comissão/tarifa fixa da Shopee no lucro líquido e no ROAS de empate.</p>
+
+          <div class="sim-grid">
+            <div class="field">
+              <label for="sPrice">Preço de venda (R$)</label>
+              <input id="sPrice" type="number" step="0.01" min="0" value="149.00">
+            </div>
+            <div class="field">
+              <label for="sCost">Custo do produto / CMV (R$)</label>
+              <input id="sCost" type="number" step="0.01" min="0" value="72.00">
+            </div>
+            <div class="field">
+              <label for="sTax">Imposto (%)</label>
+              <input id="sTax" type="number" step="0.1" min="0" max="50" value="6.5">
+            </div>
+            <div class="field">
+              <label for="sExtra">Embalagem / extra (R$)</label>
+              <input id="sExtra" type="number" step="0.01" min="0" value="4.00">
+            </div>
+            <div class="field">
+              <label for="sAds">Verba Ads / TACOS (%)</label>
+              <input id="sAds" type="number" step="0.1" min="0" max="60" value="4.0">
+            </div>
+            <div class="field">
+              <label>Faixa Shopee aplicada</label>
+              <input id="sTier" type="text" readonly value="-" style="background:#f1f5f9;">
+            </div>
+          </div>
+
+          <div class="sim-out">
+            <div class="sim-box">
+              <div class="lbl">Taxa Shopee / un.</div>
+              <div class="val" id="oFee">-</div>
+            </div>
+            <div class="sim-box">
+              <div class="lbl">Repasse Shopee / un.</div>
+              <div class="val" id="oNet">-</div>
+            </div>
+            <div class="sim-box">
+              <div class="lbl">Lucro líquido / un.</div>
+              <div class="val" id="oProfit">-</div>
+            </div>
+            <div class="sim-box">
+              <div class="lbl">ROAS de empate (pré-Ads)</div>
+              <div class="val" id="oRoas">-</div>
+            </div>
+          </div>
+
+          <h3 style="margin:22px 0 10px; font-size:15px;">Relação idade do anúncio vs. preço</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Anúncio</th>
+                  <th class="r">Idade (dias)</th>
+                  <th class="r">Preço</th>
+                  <th class="r">Vendas/mês</th>
+                  <th class="r">Histórico total</th>
+                </tr>
+              </thead>
+              <tbody id="ageBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Dados reais do preview de layout: E:\Prisma\extension\src\report\samplePreview.ts
+    const SAMPLE = [
+      {
+        id: "1001",
+        title: "Painel Ripado Madeira Autocolante 90x11cm Kit 10 Placas Parede TV Sala",
+        seller: "Legno Acabamentos",
+        uf: "SP",
+        price: 149.0,
+        soldMonthly: 278,
+        soldTotal: 1096,
+        gross: 41422,
+        net: 29998,
+        ratingAvg: 4.9,
+        ratingCount: 404,
+        r1: 3,
+        r2: 2,
+        favoritesCount: 2524,
+        mediaCount: 8,
+        ageDays: 98
+      },
+      {
+        id: "1002",
+        title: "Painel TV Mônaco Ripado até 50 Polegadas Suspenso Sala Quarto MDF",
+        seller: "Isabelle Móveis",
+        uf: "SP",
+        price: 168.05,
+        soldMonthly: 478,
+        soldTotal: 2411,
+        gross: 80327,
+        net: 59525,
+        ratingAvg: 4.8,
+        ratingCount: 1212,
+        r1: 15,
+        r2: 12,
+        favoritesCount: 10443,
+        mediaCount: 6,
+        ageDays: 260
+      },
+      {
+        id: "1003",
+        title: "Home Painel Simples TV Sala 50 Pol Ripado Com Prateleira Moderna",
+        seller: "ELS Móveis",
+        uf: "PR",
+        price: 207.1,
+        soldMonthly: 122,
+        soldTotal: 356,
+        gross: 25266,
+        net: 18557,
+        ratingAvg: 4.8,
+        ratingCount: 169,
+        r1: 3,
+        r2: 2,
+        favoritesCount: 986,
+        mediaCount: 5,
+        ageDays: 156
+      },
+      {
+        id: "1004",
+        title: "Painel Ripado 3D TV 32 43 48 50 Polegadas Com Nicho Suspenso Escritório",
+        seller: "Expresso 3",
+        uf: "MG",
+        price: 135.66,
+        soldMonthly: 64,
+        soldTotal: 195,
+        gross: 8682,
+        net: 6186,
+        ratingAvg: 4.6,
+        ratingCount: 42,
+        r1: 2,
+        r2: 1,
+        favoritesCount: 410,
+        mediaCount: 4,
+        ageDays: 45
+      },
+      {
+        id: "1005",
+        title: "Kit Painel Ripado Decorativo EVA Autocolante Impermeável Parede 50cm",
+        seller: "Casa Sul Decora",
+        uf: "SC",
+        price: 69.9,
+        soldMonthly: 145,
+        soldTotal: 620,
+        gross: 10135,
+        net: 7528,
+        ratingAvg: 4.4,
+        ratingCount: 98,
+        r1: 4,
+        r2: 2,
+        favoritesCount: 1120,
+        mediaCount: 3,
+        ageDays: 420
+      }
+    ];
+
+    const SECTIONS = [
+      { id: "sec-resumo", num: "01", title: "Resumo & Demanda" },
+      { id: "sec-mercado", num: "02", title: "Leitura de Mercado" },
+      { id: "sec-insatisfacao", num: "03", title: "Termômetro Insatisfação" },
+      { id: "sec-anuncios", num: "04", title: "Anúncios & Desejados" },
+      { id: "sec-abc", num: "05", title: "Curva ABC" },
+      { id: "sec-criativos", num: "06", title: "Qualidade Criativos" },
+      { id: "sec-palavras", num: "07", title: "Palavras-Chave" },
+      { id: "sec-lojas", num: "08", title: "Lojas & Praças (UF)" },
+      { id: "sec-simulador", num: "09", title: "Idade, Preço & Margem" }
+    ];
+
+    const brl = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    const intf = (v) => Math.round(v).toLocaleString("pt-BR");
+
+    // Nav
+    const sbNav = document.getElementById("sbNav");
+    SECTIONS.forEach((s, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "nav-btn" + (i === 0 ? " active" : "");
+      b.innerHTML = `<span class="nav-num">${s.num}</span><span>${s.title}</span>`;
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach((x) => x.classList.remove("active"));
+        document.querySelectorAll(".sec").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        document.getElementById(s.id).classList.add("active");
+      });
+      sbNav.appendChild(b);
+    });
+
+    // KPIs
+    const totalGross = SAMPLE.reduce((a, x) => a + x.gross, 0);
+    const totalNet = SAMPLE.reduce((a, x) => a + x.net, 0);
+    const totalUnits = SAMPLE.reduce((a, x) => a + x.soldMonthly, 0);
+    const prices = SAMPLE.map((x) => x.price).sort((a, b) => a - b);
+    const medianPrice = prices[Math.floor(prices.length / 2)];
+    const avgPrice = prices.reduce((a, b) => a + b, 0) / prices.length;
+    const avgDissat =
+      SAMPLE.reduce((a, x) => a + ((x.r1 + x.r2) / x.ratingCount) * 100, 0) / SAMPLE.length;
+
+    document.getElementById("bsGross").textContent = brl(totalGross);
+    document.getElementById("bsUnits").textContent = intf(totalUnits);
+    document.getElementById("bsMedian").textContent = brl(medianPrice);
+    document.getElementById("kpiGross").textContent = brl(totalGross);
+    document.getElementById("kpiNet").textContent = brl(totalNet);
+    document.getElementById("kpiUnits").textContent = intf(totalUnits);
+    document.getElementById("kpiAvgPrice").textContent = brl(avgPrice);
+    document.getElementById("kpiDissat").textContent = avgDissat.toFixed(1).replace(".", ",") + "%";
+
+    // 02 Price Bands
+    const bands = [
+      { label: "Até R$ 79,99 (20% + R$ 4 fixo)", items: SAMPLE.filter((x) => x.price <= 79.99) },
+      { label: "R$ 80,00 a R$ 99,99 (14% + R$ 16 fixo)", items: SAMPLE.filter((x) => x.price >= 80 && x.price <= 99.99) },
+      { label: "R$ 100,00 a R$ 199,99 (14% + R$ 20 fixo)", items: SAMPLE.filter((x) => x.price >= 100 && x.price <= 199.99) },
+      { label: "R$ 200,00 ou mais (14% + R$ 26 fixo)", items: SAMPLE.filter((x) => x.price >= 200) }
+    ];
+    document.getElementById("priceBandsBars").innerHTML = bands
+      .map((b) => {
+        const rev = b.items.reduce((a, x) => a + x.gross, 0);
+        const pct = totalGross ? (rev / totalGross) * 100 : 0;
+        return `
+          <div class="bar-item">
+            <div class="bar-top">
+              <span>${b.label} · ${b.items.length} anúncio(s)</span>
+              <span class="num">${brl(rev)} (${pct.toFixed(1).replace(".", ",")}%)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.max(pct, rev > 0 ? 3 : 0)}%"></div></div>
+          </div>`;
+      })
+      .join("");
+
+    // 03 Dissatisfaction
+    let disSort = { key: "pct", dir: -1 };
+    function renderDis() {
+      const rows = SAMPLE.map((x) => ({
+        ...x,
+        bad: x.r1 + x.r2,
+        pct: ((x.r1 + x.r2) / x.ratingCount) * 100
+      })).sort((a, b) => (a[disSort.key] - b[disSort.key]) * disSort.dir);
+      document.querySelectorAll("[data-dis]").forEach((th) => {
+        th.classList.toggle("is-sorted", th.dataset.dis === disSort.key);
+      });
+      document.getElementById("disBody").innerHTML = rows
+        .map((r) => {
+          const lvl =
+            r.pct < 2
+              ? `<span class="badge b-ok">Saudável</span>`
+              : r.pct < 4
+              ? `<span class="badge b-warn">Atenção</span>`
+              : `<span class="badge b-risk">Crítico</span>`;
+          return `
+            <tr>
+              <td><strong>${r.title}</strong><br><span style="color:#475569;font-size:12px;">${r.seller} (${r.uf})</span></td>
+              <td class="r">${r.pct.toFixed(2).replace(".", ",")}%</td>
+              <td class="r">${r.bad}</td>
+              <td class="r">${r.r1}</td>
+              <td class="r">${r.r2}</td>
+              <td class="r">${intf(r.ratingCount)}</td>
+              <td class="r">${r.ratingAvg.toFixed(1).replace(".", ",")}</td>
+              <td>${lvl}</td>
+            </tr>`;
+        })
+        .join("");
+    }
+    document.querySelectorAll("[data-dis]").forEach((th) => {
+      th.addEventListener("click", () => {
+        const k = th.dataset.dis;
+        disSort = { key: k, dir: disSort.key === k ? -disSort.dir : -1 };
+        renderDis();
+      });
+    });
+    renderDis();
+
+    // 04 Ads Table
+    let adSort = { key: "gross", dir: -1 };
+    function renderAds() {
+      const rows = [...SAMPLE].sort((a, b) => (a[adSort.key] - b[adSort.key]) * adSort.dir);
+      document.querySelectorAll("[data-ad]").forEach((th) => {
+        th.classList.toggle("is-sorted", th.dataset.ad === adSort.key);
+      });
+      document.getElementById("adsBody").innerHTML = rows
+        .map(
+          (r) => `
+          <tr>
+            <td><strong>${r.title}</strong><br><span style="color:#475569;font-size:12px;">${r.seller} · ${r.uf}</span></td>
+            <td class="r">${brl(r.price)}</td>
+            <td class="r">${intf(r.soldMonthly)}</td>
+            <td class="r"><strong>${brl(r.gross)}</strong></td>
+            <td class="r">${brl(r.net)}</td>
+            <td class="r">${intf(r.favoritesCount)}</td>
+            <td class="r">${r.mediaCount}</td>
+          </tr>`
+        )
+        .join("");
+    }
+    document.querySelectorAll("[data-ad]").forEach((th) => {
+      th.addEventListener("click", () => {
+        const k = th.dataset.ad;
+        adSort = { key: k, dir: adSort.key === k ? -adSort.dir : -1 };
+        renderAds();
+      });
+    });
+    renderAds();
+
+    // 05 Curva ABC
+    let acc = 0;
+    const sortedByRev = [...SAMPLE].sort((a, b) => b.gross - a.gross);
+    document.getElementById("abcBars").innerHTML = sortedByRev
+      .map((r) => {
+        const share = (r.gross / totalGross) * 100;
+        const prevAcc = acc;
+        acc += share;
+        const cls = prevAcc < 80 ? "A" : prevAcc < 95 ? "B" : "C";
+        const bCls = cls === "A" ? "b-ok" : cls === "B" ? "b-warn" : "b-teal";
+        return `
+          <div class="bar-item">
+            <div class="bar-top">
+              <span><span class="badge ${bCls}">Classe ${cls}</span> ${r.seller} — ${r.title.slice(0, 48)}...</span>
+              <span class="num">${brl(r.gross)} (${share.toFixed(1).replace(".", ",")}%)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${share}%"></div></div>
+          </div>`;
+      })
+      .join("");
+
+    // 06 Creative Media
+    document.getElementById("mediaBars").innerHTML = [...SAMPLE]
+      .sort((a, b) => b.mediaCount - a.mediaCount)
+      .map((r) => {
+        const pct = Math.min(100, (r.mediaCount / 9) * 100);
+        const cls = r.mediaCount >= 6 ? "" : r.mediaCount >= 4 ? "warn" : "risk";
+        return `
+          <div class="bar-item">
+            <div class="bar-top">
+              <span>${r.seller} · ${r.title.slice(0, 50)}...</span>
+              <span class="num">${r.mediaCount} foto(s)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill ${cls}" style="width:${pct}%"></div></div>
+          </div>`;
+      })
+      .join("");
+
+    // 07 Keywords
+    const stop = new Set(["de", "da", "do", "com", "para", "ate", "até", "em", "kit", "pol"]);
+    const freq = {};
+    SAMPLE.forEach((x) => {
+      x.title
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}\s]/gu, " ")
+        .split(/\s+/)
+        .forEach((w) => {
+          if (w.length < 3 || stop.has(w)) return;
+          freq[w] = (freq[w] || 0) + 1;
+        });
+    });
+    document.getElementById("kwWrap").innerHTML = Object.entries(freq)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 14)
+      .map(([w, c]) => `<span class="kw-chip">${w}<span>×${c}</span></span>`)
+      .join("");
+
+    // 08 UF
+    const ufMap = {};
+    SAMPLE.forEach((x) => (ufMap[x.uf] = (ufMap[x.uf] || 0) + x.gross));
+    document.getElementById("ufBars").innerHTML = Object.entries(ufMap)
+      .sort((a, b) => b[1] - a[1])
+      .map(([uf, val]) => {
+        const pct = (val / totalGross) * 100;
+        return `
+          <div class="bar-item">
+            <div class="bar-top"><span>Estado: <strong>${uf}</strong></span><span class="num">${brl(val)} (${pct.toFixed(1).replace(".", ",")}%)</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+          </div>`;
+      })
+      .join("");
+
+    // 09 Age Table
+    document.getElementById("ageBody").innerHTML = [...SAMPLE]
+      .sort((a, b) => a.ageDays - b.ageDays)
+      .map(
+        (r) => `
+        <tr>
+          <td><strong>${r.title}</strong><br><span style="color:#475569;font-size:12px;">${r.seller}</span></td>
+          <td class="r">${intf(r.ageDays)} d</td>
+          <td class="r">${brl(r.price)}</td>
+          <td class="r">${intf(r.soldMonthly)}</td>
+          <td class="r">${intf(r.soldTotal)}</td>
+        </tr>`
+      )
+      .join("");
+
+    // Simulator (exact tiers from E:\Prisma / Plano-Acao-Shopee-1812.md)
+    function resolveTier(price) {
+      if (price <= 79.99) return { label: "≤ R$ 79,99 (20% + R$ 4)", rate: 0.2, fixed: 4 };
+      if (price <= 99.99) return { label: "R$ 80–99,99 (14% + R$ 16)", rate: 0.14, fixed: 16 };
+      if (price <= 199.99) return { label: "R$ 100–199,99 (14% + R$ 20)", rate: 0.14, fixed: 20 };
+      return { label: "≥ R$ 200 (14% + R$ 26)", rate: 0.14, fixed: 26 };
+    }
+    function recalc() {
+      const price = Math.max(0, parseFloat(document.getElementById("sPrice").value) || 0);
+      const cost = Math.max(0, parseFloat(document.getElementById("sCost").value) || 0);
+      const taxPct = Math.max(0, parseFloat(document.getElementById("sTax").value) || 0);
+      const extra = Math.max(0, parseFloat(document.getElementById("sExtra").value) || 0);
+      const adsPct = Math.max(0, parseFloat(document.getElementById("sAds").value) || 0);
+      const tier = resolveTier(price);
+      const fee = price > 0 ? price * tier.rate + tier.fixed : 0;
+      const net = Math.max(0, price - fee);
+      const tax = price * (taxPct / 100);
+      const contribBeforeAds = price - fee - tax - cost - extra;
+      const profit = contribBeforeAds - price * (adsPct / 100);
+      const marginPct = price > 0 ? (profit / price) * 100 : 0;
+      const roas = price > 0 && contribBeforeAds > 0 ? price / contribBeforeAds : null;
+
+      document.getElementById("sTier").value = tier.label;
+      document.getElementById("oFee").textContent = brl(fee);
+      document.getElementById("oNet").textContent = brl(net);
+      const pEl = document.getElementById("oProfit");
+      pEl.textContent = `${brl(profit)} (${marginPct.toFixed(1).replace(".", ",")}%)`;
+      pEl.style.color = profit >= 0 ? "#15803d" : "#b91c1c";
+      document.getElementById("oRoas").textContent = roas ? roas.toFixed(2).replace(".", ",") + "x" : "N/A";
+    }
+    ["sPrice", "sCost", "sTax", "sExtra", "sAds"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", recalc);
+    });
+    recalc();
+  </script>
+</body>
+</html>

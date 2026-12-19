@@ -1,0 +1,929 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auditoria Express Shopee | Diagnóstico Prisma em 24h</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f1f5f9;
+      --surface-soft: #f8fafc;
+      --border: #cbd5e1;
+      --border-subtle: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #334155;
+      --text-subtle: #475569;
+      --primary: #0f5e59;
+      --primary-hover: #0b4642;
+      --primary-soft: #e6f4f3;
+      --primary-border: #7cc4be;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+      --font: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 64px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .nav-links a {
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary {
+      background: #fff;
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+    .btn-secondary:hover { background: var(--primary-soft); }
+    .btn-sm { padding: 8px 14px; font-size: 13px; }
+    .btn-lg { padding: 14px 24px; font-size: 15px; }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 48px;
+      background: linear-gradient(180deg, var(--primary-soft) 0%, #f8fafc 60%, #ffffff 100%);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--success);
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(28px, 4.2vw, 44px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+    h1 span { color: var(--primary); }
+    .hero-lead {
+      margin: 0 0 24px;
+      font-size: 17px;
+      color: var(--text-muted);
+      max-width: 56ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-subtle);
+    }
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .check {
+      color: var(--primary);
+      font-weight: 900;
+    }
+
+    /* Hero preview card */
+    .preview-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+    .preview-head {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .preview-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .preview-body { padding: 18px; }
+    .kpi-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .kpi-mini {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+    .kpi-mini-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .kpi-mini-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-mini-val.teal { color: var(--primary); }
+    .kpi-mini-val.warn { color: var(--warning); }
+    .preview-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+    .preview-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: var(--surface);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .tag-ok { background: var(--success-soft); color: var(--success); }
+    .tag-warn { background: var(--warning-soft); color: var(--warning); }
+    .tag-risk { background: var(--danger-soft); color: var(--danger); }
+    .preview-note {
+      margin: 12px 0 0;
+      font-size: 11.5px;
+      color: var(--text-subtle);
+    }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    section.alt {
+      background: var(--surface-soft);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 32px;
+    }
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3vw, 32px);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+    }
+    .section-sub {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 15.5px;
+    }
+
+    /* Modules Grid */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .module-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .module-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      font-weight: 800;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    .module-card h3 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+      letter-spacing: -0.01em;
+    }
+    .module-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .step-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+    .step-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .step-card h3 {
+      margin: 6px 0 8px;
+      font-size: 17px;
+    }
+    .step-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Safety callout */
+    .safety-box {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+      margin-top: 28px;
+    }
+    .safety-box h3 {
+      margin: 0 0 6px;
+      color: var(--primary);
+      font-size: 17px;
+    }
+    .safety-box p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+    .plan {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+    }
+    .plan.featured {
+      border: 2px solid var(--primary);
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+    .plan-ribbon {
+      position: absolute;
+      top: -12px;
+      left: 24px;
+      background: var(--primary);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .plan-name {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 4px 0 4px;
+    }
+    .plan-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin: 0 0 16px;
+      min-height: 40px;
+    }
+    .plan-price {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      margin-bottom: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .plan-price .cur { font-size: 18px; font-weight: 700; color: var(--text-muted); }
+    .plan-price .val { font-size: 38px; font-weight: 900; color: var(--text); letter-spacing: -0.03em; }
+    .plan-pay {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 18px;
+    }
+    .plan ul {
+      list-style: none;
+      margin: 0 0 22px;
+      padding: 0;
+      display: grid;
+      gap: 9px;
+      flex: 1;
+    }
+    .plan li {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .plan li::before {
+      content: "✓";
+      color: var(--primary);
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .urgency-note {
+      margin-top: 20px;
+      background: var(--warning-soft);
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      gap: 12px;
+      max-width: 820px;
+    }
+    details.faq {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+    details.faq summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    details.faq summary::after {
+      content: "+";
+      color: var(--primary);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    details.faq[open] summary::after { content: "−"; }
+    details.faq p {
+      margin: 10px 0 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Final CTA */
+    .cta-final {
+      background: var(--primary);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .cta-final h2 { color: #fff; margin-bottom: 6px; }
+    .cta-final p { margin: 0; color: rgba(255, 255, 255, 0.88); max-width: 56ch; }
+    .btn-white {
+      background: #fff;
+      color: var(--primary);
+    }
+    .btn-white:hover { background: var(--primary-soft); }
+
+    footer {
+      padding: 28px 0 40px;
+      font-size: 12.5px;
+      color: var(--text-subtle);
+      border-top: 1px solid var(--border-subtle);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Config notice for Diego (hidden in print) */
+    .owner-tip {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-size: 12px;
+      padding: 8px 16px;
+      text-align: center;
+    }
+    .owner-tip code {
+      color: #7cc4be;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    @media print {
+      .owner-tip, .topbar { display: none; }
+      body { font-size: 12px; }
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .modules-grid, .steps-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .safety-box { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 520px) {
+      .hero { padding: 36px 0 32px; }
+      section { padding: 40px 0; }
+      .btn-lg { width: 100%; }
+      .kpi-mini-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="owner-tip" id="ownerTip">
+    Modo rascunho interno: antes de enviar ao cliente, ajuste <code>CONFIG.whatsapp</code>, <code>CONFIG.nome</code> e preços no final deste arquivo (e apague ou oculte esta barra).
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#topo" class="brand">
+        <span class="brand-mark">P</span>
+        <span>Prisma · Auditoria Express Shopee</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação">
+        <a href="#modulos">O que recebe</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#pacotes">Valores</a>
+        <a href="#faq">Dúvidas</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" data-wa="Quero uma Auditoria Express Shopee para a minha loja">Quero o diagnóstico</a>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge"><span class="badge-dot"></span> Entrega em 24h · Sem pedir senha da sua conta</div>
+          <h1>Descubra em 24h onde sua loja na <span>Shopee</span> está perdendo venda e margem</h1>
+          <p class="hero-lead">
+            Mapeio seus principais concorrentes na Shopee com o relatório executivo Prisma, cruzo preço, taxa real por faixa, reclamações de 1 e 2 estrelas e te entrego um plano direto com as 5 mudanças para executar ainda esta semana.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" data-wa="Oi! Quero fechar uma Auditoria Express Shopee. Meu nicho/produto principal é: ">Pedir minha auditoria no WhatsApp</a>
+            <a class="btn btn-secondary btn-lg" href="02-amostra-demonstrativa-prisma.html">Ver amostra do relatório</a>
+          </div>
+          <div class="trust-row">
+            <span class="trust-item"><span class="check">✓</span> Dados públicos da Shopee (zero login)</span>
+            <span class="trust-item"><span class="check">✓</span> Relatório interativo offline (HTML + CSV)</span>
+            <span class="trust-item"><span class="check">✓</span> Análise humana aplicada ao seu produto</span>
+          </div>
+        </div>
+
+        <aside class="preview-card" aria-label="Prévia de exemplo do diagnóstico">
+          <div class="preview-head">
+            <span>Exemplo: Painel Ripado TV</span>
+            <span class="preview-pill">Amostra de layout</span>
+          </div>
+          <div class="preview-body">
+            <div class="kpi-mini-grid">
+              <div class="kpi-mini">
+                <div class="kpi-mini-label">Faturamento est./mês</div>
+                <div class="kpi-mini-val teal">R$ 165,8 mil</div>
+              </div>
+              <div class="kpi-mini">
+                <div class="kpi-mini-label">Unidades est./mês</div>
+                <div class="kpi-mini-val">1.087</div>
+              </div>
+              <div class="kpi-mini">
+                <div class="kpi-mini-label">Preço mediano</div>
+                <div class="kpi-mini-val">R$ 149,00</div>
+              </div>
+              <div class="kpi-mini">
+                <div class="kpi-mini-label">Insatisfação média</div>
+                <div class="kpi-mini-val warn">3,1%</div>
+              </div>
+            </div>
+            <ul class="preview-list">
+              <li><span>Curva ABC dos líderes do nicho</span><span class="tag tag-ok">Módulo 05</span></li>
+              <li><span>Anúncios com 1★ e 2★ acima da média</span><span class="tag tag-risk">Módulo 03</span></li>
+              <li><span>Simulador de margem por faixa Shopee</span><span class="tag tag-warn">Incluso</span></li>
+              <li><span>Lojas líderes e estados (UF)</span><span class="tag tag-ok">Módulo 08</span></li>
+            </ul>
+            <p class="preview-note">Números acima vêm da amostra de layout do Prisma. Na sua auditoria entram os concorrentes reais do seu termo de busca.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="modulos">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Relatório executivo real</div>
+          <h2>Os 9 módulos que você recebe no arquivo Prisma</h2>
+          <p class="section-sub">Você abre no computador ou no celular sem criar conta nem instalar nada. O relatório HTML funciona offline e acompanha a base em CSV.</p>
+        </div>
+
+        <div class="modules-grid">
+          <article class="module-card">
+            <div class="module-num">01</div>
+            <h3>Resumo &amp; Demanda</h3>
+            <p>Volume mensal estimado de vendas, receita bruta e líquida do nicho, ticket médio e mediana para saber se vale brigar por preço ou posicionamento.</p>
+          </article>
+          <article class="module-card">
+            <div class="module-num">02</div>
+            <h3>Leitura de Mercado</h3>
+            <p>Faixas de preço que concentram mais cliques e pedidos, separando onde há excesso de oferta e onde sobra espaço para entrar com margem.</p>
+          </article>
+          <article class="module-card">
+            <div class="module-num">03</div>
+            <h3>Termômetro de Insatisfação</h3>
+            <p>Ranking das notas de 1★ e 2★ dos concorrentes comparado à média do nicho. Mostra exatamente o que faz o cliente reclamar ou devolver.</p>
+          </article>
+          <article class="module-card">
+            <div class="module-num">04</div>
+            <h3>Anúncios &amp; Mais Desejados</h3>
+            <p>Tabela ordenável com preço, vendas estimadas, histórico total, nota e favoritos para você enxergar quais anúncios convertem de verdade.</p>
+          </article>
+          <article class="module-card">
+            <div class="module-num">05</div>
+            <h3>Concentração (Curva ABC)</h3>
+            <p>Descubra se o nicho é dominado por 2 ou 3 lojas gigantes (difícil furar) ou pulverizado (mais chance de ranquear rápido com ajuste fino).</p>
+          </article>
+          <article class="module-card">
+            <div class="module-num">06</div>
+            <h3>Qualidade dos Criativos</h3>
+            <p>Contagem de fotos e checagem visual básica dos anúncios líderes para você corrigir capa, quantidade de imagens e apresentação do seu produto.</p>
+          </article>
+          <article class="module-card">
+            <div class="module-num">07</div>
+            <h3>Palavras-Chave</h3>
+            <p>Termos mais repetidos nos títulos que já vendem no topo da busca para ajustar seu título sem encher linguiça nem perder relevância.</p>
+          </article>
+          <article class="module-card">
+            <div class="module-num">08</div>
+            <h3>Lojas Líderes &amp; Praças</h3>
+            <p>Distribuição dos concorrentes por estado (UF) e quem lidera o faturamento no termo pesquisado, ajudando a entender vantagem de frete e prazo.</p>
+          </article>
+          <article class="module-card">
+            <div class="module-num">09</div>
+            <h3>Idade &amp; Preço</h3>
+            <p>Compara tempo de anúncio no ar com preço praticado. Mostra se anúncios novos estão conseguindo tracionar ou se só os antigos vendem.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="como-funciona">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Sem burocracia</div>
+          <h2>Como funciona em 3 passos simples</h2>
+          <p class="section-sub">Feito para vendedor ocupado que quer resposta clara e número na mão, não um PDF genérico de 40 páginas.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-label">Passo 1 · 2 minutos</div>
+            <h3>Você manda os termos ou links</h3>
+            <p>Pelo WhatsApp, me passa qual produto ou nicho você quer analisar (ex.: "painel ripado tv", "kit pincel maquiagem") e, se quiser simular margem real, seu custo e imposto.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-label">Passo 2 · Em até 24h</div>
+            <h3>Coleta Prisma + análise prática</h3>
+            <p>Gero a leitura completa dos concorrentes públicos na Shopee, simulo a taxa por faixa de preço e marco os pontos de ação que mais travam conversão ou comem lucro.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-label">Passo 3 · Aplicação imediata</div>
+            <h3>Você recebe tudo pronto no Zap</h3>
+            <p>Arquivo HTML interativo + CSV + resumo direto (texto ou áudio) com as 5 prioridades em ordem: título, fotos, preço, faixa de tarifa e riscos de devolução.</p>
+          </article>
+        </div>
+
+        <div class="safety-box">
+          <div>
+            <h3>Zero senha, zero acesso ao seu Seller Center</h3>
+            <p>Toda a análise usa apenas dados públicos da busca da Shopee. Você não precisa compartilhar login, senha, código de 2FA nem dar permissão de conta. É 100% seguro para a sua operação.</p>
+          </div>
+          <a class="btn btn-primary" href="02-amostra-demonstrativa-prisma.html">Abrir amostra interativa</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="pacotes">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Oferta de dezembro</div>
+          <h2>Escolha o tamanho do diagnóstico</h2>
+          <p class="section-sub">Pagamento único via Pix. Sem fidelidade, sem mensalidade escondida. Preço fechado para começar a ajustar ainda antes do ano novo.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="plan">
+            <div class="plan-name">Raio-X 1 Nicho</div>
+            <p class="plan-desc">Ideal para destravar seu produto principal ou validar um item novo antes de investir em estoque.</p>
+            <div class="plan-price"><span class="cur">R$</span><span class="val" id="priceBasic">297</span></div>
+            <div class="plan-pay">Pix único · entrega em até 24h</div>
+            <ul>
+              <li>1 relatório Prisma completo (9 módulos em HTML offline)</li>
+              <li>Base completa em CSV para abrir no Excel ou Sheets</li>
+              <li>Simulação de margem real pela faixa Shopee do produto</li>
+              <li>Lista com as 5 ações imediatas (título, preço e criativo)</li>
+              <li>Resumo em áudio direto no WhatsApp</li>
+            </ul>
+            <a class="btn btn-secondary" data-wa="Quero o Raio-X 1 Nicho (R$ 297). Meu produto/termo é: ">Quero o Raio-X 1 Nicho</a>
+          </article>
+
+          <article class="plan featured">
+            <span class="plan-ribbon">Mais pedido</span>
+            <div class="plan-name">Pacote 3 Nichos + Margem</div>
+            <p class="plan-desc">Para quem quer atacar os 3 carros-chefe da loja e parar de queimar margem com preço no chute.</p>
+            <div class="plan-price"><span class="cur">R$</span><span class="val" id="pricePro">497</span></div>
+            <div class="plan-pay">Pix único · entrega em até 24h–36h</div>
+            <ul>
+              <li>3 relatórios Prisma completos (HTML interativo + CSV)</li>
+              <li>Simulação de margem e ponto de equilíbrio por faixa</li>
+              <li>Mapeamento de reclamações 1★ e 2★ dos concorrentes</li>
+              <li>Sugestão de palavras-chave e ordem de ajuste dos anúncios</li>
+              <li>Call rápida de 20 min para revisar os números juntos</li>
+            </ul>
+            <a class="btn btn-primary" data-wa="Quero o Pacote 3 Nichos + Margem (R$ 497). Os 3 produtos são: ">Quero o Pacote 3 Nichos</a>
+          </article>
+
+          <article class="plan">
+            <div class="plan-name">Raio-X Loja + Crédito Jan</div>
+            <p class="plan-desc">Para quem quer entrar em 2027 com visão completa do catálogo e plano semanal de execução.</p>
+            <div class="plan-price"><span class="cur">R$</span><span class="val" id="priceFull">897</span></div>
+            <div class="plan-pay">Pix único · R$ 497 vira crédito na mensalidade</div>
+            <ul>
+              <li>Até 5 relatórios Prisma de linhas ou categorias diferentes</li>
+              <li>Plano de ação priorizado para os próximos 7 dias</li>
+              <li>Revisão de margem, promoções e precificação de entrada</li>
+              <li>Call estratégica de 40 min com você ou sua equipe</li>
+              <li>Se fechar gestão mensal em janeiro, abate R$ 497 no 1º mês</li>
+            </ul>
+            <a class="btn btn-secondary" data-wa="Quero o Raio-X Loja + Crédito Jan (R$ 897). Minha loja é: ">Quero o Raio-X Loja</a>
+          </article>
+        </div>
+
+        <div class="urgency-note">
+          Agenda enxuta de dezembro: para manter entrega em 24h e análise humana de verdade, estou pegando no máximo <strong>5 lojas por semana</strong> até o fim do ano.
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Perguntas diretas</div>
+          <h2>Antes de fechar, tire as dúvidas</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq" open>
+            <summary>Você precisa entrar na minha conta da Shopee ou pedir minha senha?</summary>
+            <p>Não. A leitura do Prisma é feita sobre dados públicos da busca da Shopee Brasil. Você só me diz o produto/termo e, se quiser a simulação exata de lucro líquido, o seu custo do produto e alíquota de imposto.</p>
+          </details>
+          <details class="faq">
+            <summary>As vendas mostradas no relatório são estimativas?</summary>
+            <p>Sim, e eu deixo isso transparente em cada linha. A plataforma pública não abre o faturamento interno do concorrente, então o Prisma estima o ritmo mensal a partir dos sinais públicos do anúncio e aplica a faixa de tarifa Shopee correspondente.</p>
+          </details>
+          <details class="faq">
+            <summary>Funciona para qualquer categoria da Shopee Brasil?</summary>
+            <p>Funciona para qualquer produto físico com busca ativa na Shopee (móveis, casa, beleza, pet, eletrônicos, festa, moda e acessórios).</p>
+          </details>
+          <details class="faq">
+            <summary>E se eu quiser ajuda para aplicar as mudanças depois?</summary>
+            <p>A auditoria é avulsa e sem obrigação nenhuma. Se você gostar do trabalho e quiser tocar gestão contínua em janeiro (Shopee / Mercado Livre / Ads), a gente conversa com o resultado já na mesa.</p>
+          </details>
+          <details class="faq">
+            <summary>Como funciona o pagamento e o prazo?</summary>
+            <p>Pagamento via Pix antes do início da coleta. Confirmado o pagamento e recebidos os termos de busca, o prazo de entrega começa a contar imediatamente (24h no Raio-X 1 Nicho).</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta-final">
+          <div>
+            <h2>Quer saber hoje onde ajustar seu preço e seus anúncios?</h2>
+            <p>Me chama no WhatsApp com o nome do produto. Eu confirmo se consigo encaixar na janela das próximas 24h antes de você pagar qualquer coisa.</p>
+          </div>
+          <a class="btn btn-white btn-lg" data-wa="Oi! Quero verificar vaga nas próximas 24h para uma Auditoria Express Shopee.">Chamar no WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span id="footerBrand">Prisma · Auditoria Express Shopee</span>
+      <span>Relatório offline em HTML + CSV · zero acesso à sua conta</span>
+    </div>
+  </footer>
+
+  <script>
+    // EDITE APENAS ESTE BLOCO ANTES DE ENVIAR AO CLIENTE
+    const CONFIG = {
+      nome: "Diego",
+      // Coloque DDD + número só com dígitos (ex: "5515999999999"). Se vazio, abre seletor do WhatsApp.
+      whatsapp: "5515981022573",
+      mostrarBarraInterna: false,
+      precos: { basic: "297", pro: "497", full: "897" }
+    };
+
+    if (!CONFIG.mostrarBarraInterna) {
+      document.getElementById("ownerTip").style.display = "none";
+    }
+    document.getElementById("priceBasic").textContent = CONFIG.precos.basic;
+    document.getElementById("pricePro").textContent = CONFIG.precos.pro;
+    document.getElementById("priceFull").textContent = CONFIG.precos.full;
+    document.getElementById("footerBrand").textContent =
+      `Prisma · Auditoria Express Shopee · ${CONFIG.nome}`;
+
+    document.querySelectorAll("[data-wa]").forEach((el) => {
+      const msg = encodeURIComponent(el.getAttribute("data-wa") || "");
+      const phone = (CONFIG.whatsapp || "").replace(/\D/g, "");
+      el.href = phone
+        ? `https://wa.me/${phone}?text=${msg}`
+        : `https://wa.me/?text=${msg}`;
+      el.target = "_blank";
+      el.rel = "noopener";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prisma Intel | Relatório Executivo de Mercado — Petiscos Caninos (Shopee BR)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --surface: #f1f5f9;
+      --border: #cbd5e1;
+      --border-subtle: #e2e8f0;
+      --text: #0f172a;
+      --muted: #334155;
+      --subtle: #475569;
+      --primary: #0f5e59;
+      --primary-hover: #0b4642;
+      --primary-soft: #e6f4f3;
+      --primary-border: #7cc4be;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --radius: 12px;
+      --font: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    .num { font-variant-numeric: tabular-nums; }
+
+    .topbar {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 20px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar strong { color: #7cc4be; }
+    .topbar-pill {
+      background: rgba(124, 196, 190, 0.16);
+      border: 1px solid rgba(124, 196, 190, 0.4);
+      color: #e6f4f3;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 264px minmax(0, 1fr);
+      min-height: calc(100vh - 42px);
+    }
+
+    .sidebar {
+      background: #fff;
+      border-right: 1px solid var(--border);
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-x: hidden;
+    }
+    .sb-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px;
+    }
+    .sb-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .sb-title { font-weight: 800; font-size: 15px; line-height: 1.1; }
+    .sb-sub { font-size: 11.5px; color: var(--subtle); font-weight: 600; }
+
+    .sb-nav {
+      flex: 1 1 auto;
+      min-height: 120px;
+      overflow-y: auto;
+      display: grid;
+      gap: 4px;
+      align-content: start;
+    }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      border: 1px solid transparent;
+      border-left: 4px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 9px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+    }
+    .nav-btn:hover { background: var(--surface); color: var(--text); }
+    .nav-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      border-left-color: var(--primary);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .nav-num {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--subtle);
+      flex-shrink: 0;
+    }
+    .nav-btn.active .nav-num { background: var(--primary); color: #fff; }
+
+    .batch-summary {
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 12px;
+    }
+    .batch-summary h4 {
+      margin: 0 0 8px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+    }
+    .batch-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 3px 0;
+      color: var(--muted);
+    }
+    .batch-row strong { color: var(--text); }
+
+    .main { padding: 24px 28px 48px; min-width: 0; }
+    .page-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .page-head h1 { margin: 0 0 4px; font-size: 24px; letter-spacing: -0.02em; }
+    .page-head p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .pill-teal {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .kpi-val {
+      margin-top: 4px;
+      font-size: 23px;
+      font-weight: 900;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .kpi-val.teal { color: var(--primary); }
+    .kpi-foot { margin-top: 4px; font-size: 12px; color: var(--subtle); }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .panel h2 { margin: 0 0 4px; font-size: 17px; letter-spacing: -0.01em; }
+    .panel-sub { margin: 0 0 16px; font-size: 13px; color: var(--subtle); }
+
+    .sec { display: none; }
+    .sec.active { display: block; }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: middle;
+    }
+    th {
+      background: var(--surface);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      user-select: none;
+    }
+    th.sortable { cursor: pointer; }
+    th.sortable:hover { background: #e2e8f0; color: var(--primary); }
+    th.is-sorted { color: var(--primary); background: var(--primary-soft); }
+    tbody tr:nth-child(even) { background: #f8fafc; }
+    tbody tr:last-child td { border-bottom: 0; }
+    td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .b-ok { background: var(--ok-soft); color: var(--ok); }
+    .b-warn { background: var(--warn-soft); color: var(--warn); }
+    .b-risk { background: var(--danger-soft); color: var(--danger); }
+    .b-teal { background: var(--primary-soft); color: var(--primary); }
+
+    .bar-list { display: grid; gap: 11px; }
+    .bar-item { display: grid; gap: 4px; }
+    .bar-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      gap: 12px;
+    }
+    .bar-track {
+      height: 10px;
+      background: var(--surface);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+    .bar-fill { height: 100%; background: var(--primary); border-radius: 999px; }
+    .bar-fill.warn { background: #d97706; }
+    .bar-fill.risk { background: #dc2626; }
+
+    .callout {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .callout h3 { margin: 0 0 8px; color: var(--primary); font-size: 15px; }
+    .callout ul, .callout ol { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 13.5px; }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .compare-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: var(--surface);
+    }
+    .compare-card.good { background: var(--ok-soft); border-color: #86efac; }
+    .compare-card.bad { background: var(--danger-soft); border-color: #fca5a5; }
+    .compare-card h4 { margin: 0 0 6px; font-size: 13.5px; }
+    .compare-card p { margin: 0; font-size: 13px; color: var(--text); }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .field input {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .field input:focus { outline: 2px solid var(--primary-border); border-color: var(--primary); }
+    .sim-out {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .sim-box .lbl { font-size: 11px; font-weight: 700; color: var(--subtle); text-transform: uppercase; }
+    .sim-box .val { font-size: 19px; font-weight: 900; margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .preset-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--primary-border);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .preset-btn:hover { background: var(--primary); color: #fff; }
+
+    .kw-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+    .kw-chip {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .kw-chip span { color: var(--subtle); font-weight: 600; margin-left: 4px; font-size: 11.5px; }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+      .sb-nav { grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; min-height: 0; }
+      .kpi-grid, .sim-out, .compare-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sim-grid { grid-template-columns: 1fr 1fr; }
+      .main { padding: 18px 16px 40px; }
+    }
+    @media (max-width: 520px) {
+      .sim-grid, .compare-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span><strong>PRISMA INTEL · B2B</strong> · Demonstração executiva do formato de leitura (cenário ilustrativo Pet / Bifinho Shopee BR).</span>
+    <span class="topbar-pill">Leitura 100% pública · zero login na conta</span>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sb-brand">
+        <div class="sb-mark">P</div>
+        <div>
+          <div class="sb-title">Prisma Intel</div>
+          <div class="sb-sub">Shopee Brasil · Executivo</div>
+        </div>
+      </div>
+
+      <nav class="sb-nav" id="sbNav" aria-label="Módulos de inteligência"></nav>
+
+      <div class="batch-summary">
+        <h4>Resumo da Amostra</h4>
+        <div class="batch-row"><span>Segmento</span><strong>Pet · Bifinhos</strong></div>
+        <div class="batch-row"><span>Anúncios modelo</span><strong class="num" id="bsCount">6</strong></div>
+        <div class="batch-row"><span>Bruto/mês ilustrativo</span><strong class="num" id="bsGross">-</strong></div>
+        <div class="batch-row"><span>Unidades/mês</span><strong class="num" id="bsUnits">-</strong></div>
+        <div class="batch-row"><span>Preço mediano</span><strong class="num" id="bsMedian">-</strong></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <h1>Leitura Executiva: Petiscos &amp; Bifinhos Caninos (Modelo)</h1>
+          <p>Exemplo do painel offline gerado pelo Prisma. Na leitura real de um termo seu, todos os anúncios abaixo são substituídos pela coleta ao vivo da Shopee Brasil.</p>
+        </div>
+        <span class="pill-teal">Modo demonstração · dados ilustrativos</span>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Receita Bruta/mês (amostra)</div>
+          <div class="kpi-val teal" id="kpiGross">-</div>
+          <div class="kpi-foot">Estimativa de mercado do lote</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Repasse Pós-Shopee/mês</div>
+          <div class="kpi-val" id="kpiNet">-</div>
+          <div class="kpi-foot">Aplicando faixas reais de tarifa</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Giro Estimado/mês</div>
+          <div class="kpi-val" id="kpiUnits">-</div>
+          <div class="kpi-foot">Ticket médio <span id="kpiAvgPrice">-</span></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Insatisfação Média (1★+2★)</div>
+          <div class="kpi-val" id="kpiDissat">-</div>
+          <div class="kpi-foot">Alerta acima de 4,0%</div>
+        </div>
+      </div>
+
+      <!-- 01 -->
+      <section class="sec active" id="sec-resumo">
+        <div class="panel">
+          <h2>01 · Visão Executiva — O que o Prisma enxerga em 5 minutos no segmento Pet</h2>
+          <p class="panel-sub">Em categorias de recompra rápida (bifinhos 1kg/2kg e kits), o erro mais caro raramente é "falta de tráfego": quase sempre é degrau de tarifa fixa, kit mal montado ou ruído em 1★/2★.</p>
+
+          <div class="compare-grid">
+            <div class="compare-card bad">
+              <h4>Armadilha clássica na Shopee: R$ 84,90</h4>
+              <p>Na faixa R$ 80–99,99 a Shopee cobra <strong>14% + R$ 16,00 fixo</strong> (taxa total R$ 27,89). O repasse líquido cai para <strong>R$ 57,01</strong> — você cobra mais caro do cliente e recebe menos.</p>
+            </div>
+            <div class="compare-card good">
+              <h4>Ajuste de degrau: R$ 79,90 (faixa ≤ R$ 79,99)</h4>
+              <p>Na faixa até R$ 79,99 a taxa é <strong>20% + R$ 4,00 fixo</strong> (taxa total R$ 19,98). O repasse sobe para <strong>R$ 59,92 (+R$ 2,91/un.)</strong> com preço <strong>R$ 5,00 mais competitivo</strong> pro comprador.</p>
+            </div>
+          </div>
+
+          <div class="callout">
+            <h3>O que entra quando rodamos no seu termo real (ex.: bifinho 1kg, kit 2kg, tapete)</h3>
+            <ol>
+              <li><strong>Mapa de faixas de preço vs. margem líquida:</strong> identifica exatamente onde vale ficar em R$ 79,90 ou pular direto para kit acima de R$ 109,90 (evitando o "vale morto" entre R$ 80 e R$ 99).</li>
+              <li><strong>Termômetro de 1★ e 2★ dos concorrentes:</strong> aponta quem está tomando reclamação de embalagem rasgada, validade curta ou peso divergente para transformar em argumento nas suas fotos.</li>
+              <li><strong>Curva ABC e concentração de lojas:</strong> mostra se vale disputar topo de busca orgânica ou atacar palavras-chave de cauda média (ex.: sabor específico, porte, kit econômico).</li>
+              <li><strong>Ponto de equilíbrio real de Ads (ROAS de empate):</strong> calcula até onde dá para escalar GMV Max / Product Ads sem pagar pra vender.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 -->
+      <section class="sec" id="sec-faixas">
+        <div class="panel">
+          <h2>02 · Faixas de Preço &amp; Degrau de Tarifa Shopee</h2>
+          <p class="panel-sub">Distribuição da receita estimada da amostra ilustrativa por faixa oficial de tarifa.</p>
+          <div class="bar-list" id="priceBandsBars"></div>
+        </div>
+      </section>
+
+      <!-- 03 -->
+      <section class="sec" id="sec-insatisfacao">
+        <div class="panel">
+          <h2>03 · Termômetro de Insatisfação (1★ e 2★)</h2>
+          <p class="panel-sub">Clique nos cabeçalhos para ordenar. Onde o concorrente sangra avaliação ruim é onde seu anúncio ganha conversão sem baixar preço.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Anúncio (exemplo de estrutura)</th>
+                  <th class="r sortable" data-dis="pct">% Ruins</th>
+                  <th class="r sortable" data-dis="bad">Ruins</th>
+                  <th class="r">1★</th>
+                  <th class="r">2★</th>
+                  <th class="r sortable" data-dis="total">Avaliações</th>
+                  <th class="r">Nota</th>
+                  <th>Sinal</th>
+                </tr>
+              </thead>
+              <tbody id="disBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 -->
+      <section class="sec" id="sec-anuncios">
+        <div class="panel">
+          <h2>04 · Matriz de Concorrentes (Ordenável)</h2>
+          <p class="panel-sub">No relatório real, cada linha abre o link direto do concorrente e traz a base completa em CSV.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Anúncio / Praça</th>
+                  <th class="r sortable" data-ad="price">Preço</th>
+                  <th class="r sortable" data-ad="soldMonthly">Vendas/mês</th>
+                  <th class="r sortable" data-ad="gross">Bruto/mês</th>
+                  <th class="r sortable" data-ad="net">Repasse/mês</th>
+                  <th class="r sortable" data-ad="favoritesCount">Favoritos</th>
+                  <th class="r">Fotos</th>
+                </tr>
+              </thead>
+              <tbody id="adsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 -->
+      <section class="sec" id="sec-abc">
+        <div class="panel">
+          <h2>05 · Concentração (Curva ABC) &amp; Criativos</h2>
+          <p class="panel-sub">Leitura de concentração de faturamento no lote e cobertura visual dos anúncios líderes.</p>
+          <div class="bar-list" id="abcBars"></div>
+          <h3 style="margin:20px 0 10px; font-size:15px;">Termos recorrentes nos títulos</h3>
+          <div class="kw-wrap" id="kwWrap"></div>
+        </div>
+      </section>
+
+      <!-- 06 -->
+      <section class="sec" id="sec-simulador">
+        <div class="panel">
+          <h2>06 · Simulador de Margem &amp; ROAS de Empate (Shopee Pet)</h2>
+          <p class="panel-sub">Teste na hora a diferença entre precificar em R$ 79,90, cair no vale de R$ 84,90 ou subir para kit de R$ 119,90.</p>
+
+          <div class="preset-row">
+            <button type="button" class="preset-btn" onclick="applyPreset(49.90, 23.00)">Bifinho 1kg · R$ 49,90</button>
+            <button type="button" class="preset-btn" onclick="applyPreset(79.90, 38.00)">Kit 2kg (Faixa Ouro) · R$ 79,90</button>
+            <button type="button" class="preset-btn" onclick="applyPreset(84.90, 38.00)">Kit 2kg (Armadilha) · R$ 84,90</button>
+            <button type="button" class="preset-btn" onclick="applyPreset(119.90, 56.00)">Kit 3kg · R$ 119,90</button>
+          </div>
+
+          <div class="sim-grid">
+            <div class="field">
+              <label for="sPrice">Preço de venda (R$)</label>
+              <input id="sPrice" type="number" step="0.01" min="0" value="79.90">
+            </div>
+            <div class="field">
+              <label for="sCost">Custo produto / CMV (R$)</label>
+              <input id="sCost" type="number" step="0.01" min="0" value="38.00">
+            </div>
+            <div class="field">
+              <label for="sTax">Imposto (%)</label>
+              <input id="sTax" type="number" step="0.1" min="0" max="50" value="8.0">
+            </div>
+            <div class="field">
+              <label for="sExtra">Embalagem / operação (R$)</label>
+              <input id="sExtra" type="number" step="0.01" min="0" value="2.50">
+            </div>
+            <div class="field">
+              <label for="sAds">Investimento Ads / TACOS (%)</label>
+              <input id="sAds" type="number" step="0.1" min="0" max="60" value="5.0">
+            </div>
+            <div class="field">
+              <label>Faixa Shopee aplicada</label>
+              <input id="sTier" type="text" readonly value="-" style="background:#f1f5f9;">
+            </div>
+          </div>
+
+          <div class="sim-out">
+            <div class="sim-box">
+              <div class="lbl">Taxa Shopee / un.</div>
+              <div class="val" id="oFee">-</div>
+            </div>
+            <div class="sim-box">
+              <div class="lbl">Repasse Shopee / un.</div>
+              <div class="val" id="oNet">-</div>
+            </div>
+            <div class="sim-box">
+              <div class="lbl">Lucro líquido / un.</div>
+              <div class="val" id="oProfit">-</div>
+            </div>
+            <div class="sim-box">
+              <div class="lbl">ROAS de empate (pré-Ads)</div>
+              <div class="val" id="oRoas">-</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Dados 100% ilustrativos para demonstração de layout B2B (zero dados de clientes reais).
+    // Ao rodar a coleta real no E:\Prisma\extension\dist, o relatório HTML oficial substitui este preview.
+    const SAMPLE = [
+      {
+        title: "Bifinho Petisco Para Cães Carne 1kg Embalagem Econômica (Exemplo A)",
+        seller: "Loja Modelo SP-01",
+        uf: "SP",
+        price: 49.9,
+        soldMonthly: 540,
+        ratingAvg: 4.9,
+        ratingCount: 610,
+        r1: 5,
+        r2: 4,
+        favoritesCount: 3420,
+        mediaCount: 7
+      },
+      {
+        title: "Kit 2kg Bifinho Snack Cães Sabores Sortidos Carne e Frango (Exemplo B)",
+        seller: "Loja Modelo SP-02",
+        uf: "SP",
+        price: 79.9,
+        soldMonthly: 420,
+        ratingAvg: 4.8,
+        ratingCount: 480,
+        r1: 6,
+        r2: 5,
+        favoritesCount: 2890,
+        mediaCount: 8
+      },
+      {
+        title: "Kit 2kg Petisco Bifinho Canino Premium Churrasco 2x1kg (Exemplo C)",
+        seller: "Loja Modelo PR-01",
+        uf: "PR",
+        price: 84.9,
+        soldMonthly: 185,
+        ratingAvg: 4.6,
+        ratingCount: 190,
+        r1: 5,
+        r2: 4,
+        favoritesCount: 910,
+        mediaCount: 5
+      },
+      {
+        title: "Bifinho Palito Macio Cães Filhotes e Adultos 1kg (Exemplo D)",
+        seller: "Loja Modelo MG-01",
+        uf: "MG",
+        price: 44.5,
+        soldMonthly: 290,
+        ratingAvg: 4.5,
+        ratingCount: 230,
+        r1: 8,
+        r2: 4,
+        favoritesCount: 1250,
+        mediaCount: 4
+      },
+      {
+        title: "Combo 3kg Bifinho Petisco Cachorro Atacado Mix Sabores (Exemplo E)",
+        seller: "Loja Modelo SP-03",
+        uf: "SP",
+        price: 119.9,
+        soldMonthly: 160,
+        ratingAvg: 4.9,
+        ratingCount: 145,
+        r1: 1,
+        r2: 1,
+        favoritesCount: 1640,
+        mediaCount: 7
+      },
+      {
+        title: "Bifinho Petisco Canino 500g Promoção Adestramento (Exemplo F)",
+        seller: "Loja Modelo SC-01",
+        uf: "SC",
+        price: 27.9,
+        soldMonthly: 310,
+        ratingAvg: 4.4,
+        ratingCount: 140,
+        r1: 5,
+        r2: 3,
+        favoritesCount: 780,
+        mediaCount: 3
+      }
+    ].map((x) => {
+      const tier = resolveTier(x.price);
+      const unitFee = x.price * tier.rate + tier.fixed;
+      const unitNet = Math.max(0, x.price - unitFee);
+      return {
+        ...x,
+        gross: x.price * x.soldMonthly,
+        net: unitNet * x.soldMonthly
+      };
+    });
+
+    function resolveTier(price) {
+      if (price <= 79.99) return { label: "≤ R$ 79,99 (20% + R$ 4)", rate: 0.2, fixed: 4 };
+      if (price <= 99.99) return { label: "R$ 80–99,99 (14% + R$ 16)", rate: 0.14, fixed: 16 };
+      if (price <= 199.99) return { label: "R$ 100–199,99 (14% + R$ 20)", rate: 0.14, fixed: 20 };
+      return { label: "≥ R$ 200 (14% + R$ 26)", rate: 0.14, fixed: 26 };
+    }
+
+    const SECTIONS = [
+      { id: "sec-resumo", num: "01", title: "Visão Executiva" },
+      { id: "sec-faixas", num: "02", title: "Faixas & Tarifas" },
+      { id: "sec-insatisfacao", num: "03", title: "Termômetro 1★/2★" },
+      { id: "sec-anuncios", num: "04", title: "Matriz Concorrentes" },
+      { id: "sec-abc", num: "05", title: "Curva ABC & Termos" },
+      { id: "sec-simulador", num: "06", title: "Simulador Margem/ROAS" }
+    ];
+
+    const brl = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    const intf = (v) => Math.round(v).toLocaleString("pt-BR");
+
+    const sbNav = document.getElementById("sbNav");
+    SECTIONS.forEach((s, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "nav-btn" + (i === 0 ? " active" : "");
+      b.innerHTML = `<span class="nav-num">${s.num}</span><span>${s.title}</span>`;
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach((x) => x.classList.remove("active"));
+        document.querySelectorAll(".sec").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        document.getElementById(s.id).classList.add("active");
+      });
+      sbNav.appendChild(b);
+    });
+
+    const totalGross = SAMPLE.reduce((a, x) => a + x.gross, 0);
+    const totalNet = SAMPLE.reduce((a, x) => a + x.net, 0);
+    const totalUnits = SAMPLE.reduce((a, x) => a + x.soldMonthly, 0);
+    const prices = SAMPLE.map((x) => x.price).sort((a, b) => a - b);
+    const medianPrice = prices[Math.floor(prices.length / 2)];
+    const avgPrice = totalGross / totalUnits;
+    const avgDissat =
+      SAMPLE.reduce((a, x) => a + ((x.r1 + x.r2) / x.ratingCount) * 100, 0) / SAMPLE.length;
+
+    document.getElementById("bsCount").textContent = String(SAMPLE.length);
+    document.getElementById("bsGross").textContent = brl(totalGross);
+    document.getElementById("bsUnits").textContent = intf(totalUnits);
+    document.getElementById("bsMedian").textContent = brl(medianPrice);
+    document.getElementById("kpiGross").textContent = brl(totalGross);
+    document.getElementById("kpiNet").textContent = brl(totalNet);
+    document.getElementById("kpiUnits").textContent = intf(totalUnits);
+    document.getElementById("kpiAvgPrice").textContent = brl(avgPrice);
+    document.getElementById("kpiDissat").textContent = avgDissat.toFixed(1).replace(".", ",") + "%";
+
+    const bands = [
+      { label: "Até R$ 79,99 (20% + R$ 4 fixo)", items: SAMPLE.filter((x) => x.price <= 79.99) },
+      { label: "R$ 80,00 a R$ 99,99 (14% + R$ 16 fixo — zona crítica)", items: SAMPLE.filter((x) => x.price >= 80 && x.price <= 99.99), cls: "risk" },
+      { label: "R$ 100,00 a R$ 199,99 (14% + R$ 20 fixo)", items: SAMPLE.filter((x) => x.price >= 100 && x.price <= 199.99) }
+    ];
+    document.getElementById("priceBandsBars").innerHTML = bands
+      .map((b) => {
+        const rev = b.items.reduce((a, x) => a + x.gross, 0);
+        const pct = totalGross ? (rev / totalGross) * 100 : 0;
+        return `
+          <div class="bar-item">
+            <div class="bar-top">
+              <span>${b.label} · ${b.items.length} anúncio(s)</span>
+              <span class="num">${brl(rev)} (${pct.toFixed(1).replace(".", ",")}%)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill ${b.cls || ""}" style="width:${Math.max(pct, rev > 0 ? 3 : 0)}%"></div></div>
+          </div>`;
+      })
+      .join("");
+
+    let disSort = { key: "pct", dir: -1 };
+    function renderDis() {
+      const rows = SAMPLE.map((x) => ({
+        ...x,
+        bad: x.r1 + x.r2,
+        pct: ((x.r1 + x.r2) / x.ratingCount) * 100
+      })).sort((a, b) => (a[disSort.key] - b[disSort.key]) * disSort.dir);
+      document.querySelectorAll("[data-dis]").forEach((th) => {
+        th.classList.toggle("is-sorted", th.dataset.dis === disSort.key);
+      });
+      document.getElementById("disBody").innerHTML = rows
+        .map((r) => {
+          const lvl =
+            r.pct < 2
+              ? `<span class="badge b-ok">Saudável</span>`
+              : r.pct < 4
+              ? `<span class="badge b-warn">Atenção</span>`
+              : `<span class="badge b-risk">Crítico</span>`;
+          return `
+            <tr>
+              <td><strong>${r.title}</strong><br><span style="color:#475569;font-size:12px;">${r.seller} (${r.uf})</span></td>
+              <td class="r">${r.pct.toFixed(2).replace(".", ",")}%</td>
+              <td class="r">${r.bad}</td>
+              <td class="r">${r.r1}</td>
+              <td class="r">${r.r2}</td>
+              <td class="r">${intf(r.ratingCount)}</td>
+              <td class="r">${r.ratingAvg.toFixed(1).replace(".", ",")}</td>
+              <td>${lvl}</td>
+            </tr>`;
+        })
+        .join("");
+    }
+    document.querySelectorAll("[data-dis]").forEach((th) => {
+      th.addEventListener("click", () => {
+        const k = th.dataset.dis;
+        disSort = { key: k, dir: disSort.key === k ? -disSort.dir : -1 };
+        renderDis();
+      });
+    });
+    renderDis();
+
+    let adSort = { key: "gross", dir: -1 };
+    function renderAds() {
+      const rows = [...SAMPLE].sort((a, b) => (a[adSort.key] - b[adSort.key]) * adSort.dir);
+      document.querySelectorAll("[data-ad]").forEach((th) => {
+        th.classList.toggle("is-sorted", th.dataset.ad === adSort.key);
+      });
+      document.getElementById("adsBody").innerHTML = rows
+        .map(
+          (r) => `
+          <tr>
+            <td><strong>${r.title}</strong><br><span style="color:#475569;font-size:12px;">${r.seller} · ${r.uf}</span></td>
+            <td class="r">${brl(r.price)}</td>
+            <td class="r">${intf(r.soldMonthly)}</td>
+            <td class="r"><strong>${brl(r.gross)}</strong></td>
+            <td class="r">${brl(r.net)}</td>
+            <td class="r">${intf(r.favoritesCount)}</td>
+            <td class="r">${r.mediaCount}</td>
+          </tr>`
+        )
+        .join("");
+    }
+    document.querySelectorAll("[data-ad]").forEach((th) => {
+      th.addEventListener("click", () => {
+        const k = th.dataset.ad;
+        adSort = { key: k, dir: adSort.key === k ? -adSort.dir : -1 };
+        renderAds();
+      });
+    });
+    renderAds();
+
+    let acc = 0;
+    document.getElementById("abcBars").innerHTML = [...SAMPLE]
+      .sort((a, b) => b.gross - a.gross)
+      .map((r) => {
+        const share = (r.gross / totalGross) * 100;
+        const prevAcc = acc;
+        acc += share;
+        const cls = prevAcc < 80 ? "A" : prevAcc < 95 ? "B" : "C";
+        const bCls = cls === "A" ? "b-ok" : cls === "B" ? "b-warn" : "b-teal";
+        return `
+          <div class="bar-item">
+            <div class="bar-top">
+              <span><span class="badge ${bCls}">Classe ${cls}</span> ${r.seller} · ${r.title.slice(0, 48)}...</span>
+              <span class="num">${brl(r.gross)} (${share.toFixed(1).replace(".", ",")}%)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${share}%"></div></div>
+          </div>`;
+      })
+      .join("");
+
+    const stop = new Set(["para", "com", "exemplo", "cães", "caes"]);
+    const freq = {};
+    SAMPLE.forEach((x) => {
+      x.title
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}\s]/gu, " ")
+        .split(/\s+/)
+        .forEach((w) => {
+          if (w.length < 3 || stop.has(w)) return;
+          freq[w] = (freq[w] || 0) + 1;
+        });
+    });
+    document.getElementById("kwWrap").innerHTML = Object.entries(freq)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 12)
+      .map(([w, c]) => `<span class="kw-chip">${w}<span>×${c}</span></span>`)
+      .join("");
+
+    window.applyPreset = (price, cost) => {
+      document.getElementById("sPrice").value = price.toFixed(2);
+      document.getElementById("sCost").value = cost.toFixed(2);
+      recalc();
+    };
+
+    function recalc() {
+      const price = Math.max(0, parseFloat(document.getElementById("sPrice").value) || 0);
+      const cost = Math.max(0, parseFloat(document.getElementById("sCost").value) || 0);
+      const taxPct = Math.max(0, parseFloat(document.getElementById("sTax").value) || 0);
+      const extra = Math.max(0, parseFloat(document.getElementById("sExtra").value) || 0);
+      const adsPct = Math.max(0, parseFloat(document.getElementById("sAds").value) || 0);
+      const tier = resolveTier(price);
+      const fee = price > 0 ? price * tier.rate + tier.fixed : 0;
+      const net = Math.max(0, price - fee);
+      const tax = price * (taxPct / 100);
+      const contribBeforeAds = price - fee - tax - cost - extra;
+      const profit = contribBeforeAds - price * (adsPct / 100);
+      const marginPct = price > 0 ? (profit / price) * 100 : 0;
+      const roas = price > 0 && contribBeforeAds > 0 ? price / contribBeforeAds : null;
+
+      document.getElementById("sTier").value = tier.label;
+      document.getElementById("oFee").textContent = brl(fee);
+      document.getElementById("oNet").textContent = brl(net);
+      const pEl = document.getElementById("oProfit");
+      pEl.textContent = `${brl(profit)} (${marginPct.toFixed(1).replace(".", ",")}%)`;
+      pEl.style.color = profit >= 0 ? "#15803d" : "#b91c1c";
+      document.getElementById("oRoas").textContent = roas ? roas.toFixed(2).replace(".", ",") + "x" : "N/A";
+    }
+    ["sPrice", "sCost", "sTax", "sExtra", "sAds"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", recalc);
+    });
+    recalc();
+  </script>
+</body>
+</html>
